@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Data Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">▦</div>
+    <div><h1>Excel Data Analyzer</h1><p>Upload · Search · Filter · Export</p></div>
+    <span class="local-tag">Runs in your browser</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR SPREADSHEET WORKSPACE</p>
+        <h2>Find the data<br><span>you need.</span></h2>
+        <p class="hero-copy">Upload an Excel workbook, search across columns, combine filters and export only the matching records.</p>
+      </div>
+      <div class="hero-icon">▤</div>
+    </section>
+
+    <section class="panel upload-panel">
+      <div class="section-heading"><div><h3>Upload Excel file</h3><p>Supported formats: .xlsx, .xls, .csv</p></div><span class="step">01</span></div>
+      <label class="drop-zone" id="dropZone" for="fileInput">
+        <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <span class="upload-icon">↑</span>
+        <strong>Choose an Excel file</strong>
+        <span>or drag and drop it here</span>
+        <small id="fileName">No file selected</small>
+      </label>
+      <div class="upload-row">
+        <label class="select-label">Worksheet
+          <select id="sheetSelect" disabled><option>Upload a workbook first</option></select>
+        </label>
+        <button id="clearBtn" class="button button-light" disabled>Clear data</button>
+      </div>
+      <p class="privacy-note">🔒 Your workbook is processed locally in this browser. It is not uploaded to a server.</p>
+      <p id="status" class="status" role="status">Upload a file to get started.</p>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total records</span><strong id="totalRows">0</strong><small>Rows in selected sheet</small></article>
+        <article class="stat-card"><span>Columns</span><strong id="totalCols">0</strong><small>Detected fields</small></article>
+        <article class="stat-card"><span>Matching records</span><strong id="matchingRows">0</strong><small>After search and filters</small></article>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading"><div><h3>Search your data</h3><p>Searches across every column</p></div><span class="step">02</span></div>
+        <div class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search customer, brand, ID, amount..."></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><h3>Column filters</h3><p>Combine multiple filters to narrow your results</p></div><span class="step">03</span></div>
+        <div id="filters" class="filters-grid"></div>
+        <div class="filter-actions"><button id="resetFilters" class="button button-light">Reset filters</button><span id="filterCount" class="muted">No filters applied</span></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><h3>Summary</h3><p>Choose a numeric column to calculate</p></div><span class="step">04</span></div>
+        <div class="summary-controls">
+          <label class="select-label">Numeric column<select id="summaryColumn"></select></label>
+          <label class="select-label">Calculation<select id="summaryType"><option value="sum">Sum</option><option value="average">Average</option><option value="count">Count numeric values</option><option value="min">Minimum</option><option value="max">Maximum</option></select></label>
+        </div>
+        <div class="summary-result"><span id="summaryLabel">Sum</span><strong id="summaryValue">0</strong></div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="section-heading table-heading"><div><h3>Data preview</h3><p id="tableInfo">Showing matching records</p></div><span class="step">05</span></div>
+        <div class="table-toolbar">
+          <label class="select-label compact">Rows per page<select id="pageSize"><option>25</option><option>50</option><option>100</option><option>250</option></select></label>
+          <div class="export-buttons"><button id="exportBtn" class="button button-primary">↓ Export filtered Excel</button><button id="exportCsvBtn" class="button button-light">Export CSV</button></div>
+        </div>
+        <div class="table-scroll"><table id="dataTable"><thead></thead><tbody></tbody></table></div>
+        <div class="pagination"><button id="prevPage" class="button button-light">← Previous</button><span id="pageInfo">Page 1 of 1</span><button id="nextPage" class="button button-light">Next →</button></div>
+      </section>
+    </section>
+    <footer>Excel Data Analyzer · A simple, private spreadsheet tool</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
